@@ -10,11 +10,13 @@ const fetchPath = './db.json';
 
 let nationalHoliday, pallet, booked;
 let calendarCtrl;
-const tableData = { //初始的表格資料
+let tableData = {
+    //初始的表格資料
     totalPrice: 0, // 總價
-    normalCount: 0, // 平日入住數
-    holidayCount: 0, // 平日入住數
-    pallet: { //營位資料 => 標題名稱、可賣數量、預約日金、小計、訂購數
+    normalCount: 0, // 平日計數
+    holidayCount: 0, // 假日計數
+    pallet: {
+        //營位資料 => 標題名稱、可賣數量、預約日金、小計、訂購數
         aArea: { title: '河畔 × A 區', sellCount: 0, sellInfo: '<div></div>', sumPrice: 0, orderCount: 0 },
         bArea: { title: '山間 × B 區', sellCount: 0, sellInfo: '<div></div>', sumPrice: 0, orderCount: 0 },
         cArea: { title: '平原 × C 區', sellCount: 0, sellInfo: '<div></div>', sumPrice: 0, orderCount: 0 },
@@ -41,6 +43,7 @@ async function fetchData() {
     // calendarService();
     calendarCtrl = calendarService();
     calendarCtrl.print();
+    calendarCtrl.refresh();
 
     // 綁定切換月份按鈕
     document.querySelector(".ctrlBtn").addEventListener("click", (e) => {
@@ -54,8 +57,116 @@ async function fetchData() {
         const sltDay = e.target.closest(".selectDay");
         sltDay && calendarCtrl.choose(sltDay);
     });
-}
 
+    // 選擇房數
+    const allSelect = document.querySelectorAll('#selectPallet select');
+    allSelect.forEach((slt) => {
+        slt.addEventListener('change', (e) => {
+            e.preventDefault();
+            tableData.totalPrice = 0;
+
+            allSelect.forEach((node) => {
+                tableData.totalPrice +=
+                    node.value * tableData.pallet[node.name].sumPrice;
+                tableData.pallet[node.name].orderCount = +node.value;
+            });
+
+            const { totalPrice, normalCount, holidayCount } = tableData;
+            document.querySelector('#selectPallet>h3').textContent =
+                `$${totalPrice}/${normalCount}晚平日，${holidayCount}晚假日`;
+        });
+    });
+
+    // 按下預約按鈕
+    const offcanvas = new bootstrap.Offcanvas(document.querySelector('.offcanvas'),
+    );
+
+    document
+        .querySelector('#selectPallet button')
+        .addEventListener('click', (e) => {
+            e.preventDefault();
+
+            let palletItemHtml = '';
+            // const palletData=tableData.pallet;
+            for (const key in tableData.pallet) {
+                // console.log(key);
+                if (tableData.pallet[key].orderCount === 0) continue;
+
+                palletItemHtml +=
+                    `<li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                        <div class="fw-bold">${tableData.pallet[key].title}</div>
+                        <div>${tableData.pallet[key].sellInfo}</div>
+                    </div>
+                    <span class="badge bg-warning rounded-pill">x <span class="fs-6">${tableData.pallet[key].orderCount}</span>帳</span>
+                </li>`;
+            }
+            document.querySelector('#orderForm ol').innerHTML = palletItemHtml;
+            document.querySelector('#orderForm .card-header').textContent =
+                document.querySelector('#selectPallet>h3').textContent;
+            // 如果有沒有palletItems內容，就不開放提交
+            document.querySelector('#orderForm button[type=submit]').disabled =
+                !palletItemHtml;
+
+            // 刷新 offcanvas 內容
+            offcanvas.show();
+
+        });
+
+    //按下提交按鈕
+    document
+        .querySelector('#orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!e.target.checkValidity()) {
+                e.target.classList.add('was-validated');
+                return;
+            }
+
+            // const tehForm = e.target.closest('form');
+            const formData = new FormData(e.target);
+            const formObj = Object.fromEntries(formData);
+
+
+            const sleepDays = [];
+            document
+                .querySelectorAll('li.selectHead, li.selectConnect')
+                .forEach((node) => sleepDays.push(node.dataset.date));
+            formObj.selectDate = sleepDays;
+            // formData.append('selectDate', JSON.stringify(sleepDays));
+
+            const sellout = {};
+            Object.keys(tableData.pallet).forEach((key) => {
+                sellout[key] = tableData.pallet[key].orderCount;
+            });
+            formObj.sellout = sellout;
+            // formData.append('sellout', JSON.stringify(sellout));
+
+            // 提交後端
+            fetch('https://jsonplaceholder.typicode.com/posts', {
+                method: 'POST',
+                body: JSON.stringify(formObj),
+                headers: { 'Content-Type': 'application/json; chartset=utf - 8' },
+            })
+                .then((response) => response.json())
+                .then((result) => {
+                    if (result?.id) {
+                        alert('預約成功');
+                        document.location.href = '/project/index.htm';
+                    }
+                });
+
+            // console.log(Object.fromEntries(formData));
+            // {
+            //   "userName":"loki",
+            //   "userPhone":"0988112233",
+            //   "userMail":"loki@gmail.com",
+            //   "selectDate":["2022-12-07","2022-12-08"],
+            //   "sellout":{"aArea":0,"bArea":0,"cArea":4,"dArea":0},
+            // }
+
+        });
+}
 
 const calendarService = () => {
     let theDay = dayjs();
@@ -75,6 +186,8 @@ const calendarService = () => {
     };
     // 建立行事曆
     const chooseDays = [null, null];
+
+    const initTableData = JSON.stringify(tableData);
 
     const listMaker = (obj) => {
         // console.log(objL, objR);
@@ -208,6 +321,8 @@ const calendarService = () => {
                     );
                     isBetween && item.classList.add("selectConnect");
                 });
+
+                tableMaker();
                 break;
             default:
                 // 拔頭尾
@@ -237,15 +352,97 @@ const calendarService = () => {
 
     const tableMaker = () => {
         //更新全域變數內的 tableData
-        console.log("tableMaker");
+        //Object.keys(tableData.pallet) ??
+        tableData = JSON.parse(initTableData);
+
+        // console.log(tableData);
+        // return;
+        const palletKeys = Object.keys(tableData.pallet); // ['aArea','bArea','cArea','dArea']
+
+        // for (const key in tableData.pallet){
+        //     tableData.pallet[key].sec=pallet[key].total;
+        // }
+        for (const key of palletKeys) {
+            tableData.pallet[key].sellCount = pallet[key].total;
+        }
+
+        document.querySelectorAll('.selectHead,.selectConnect').forEach((node) => {
+            const hasOrder = booked.find((item) => item.date === node.dataset.date);
+            if (hasOrder) {
+                for (const key in tableData.pallet) {
+                    if (hasOrder) {
+                        tableData.pallet[key].sellCount = Math.min(
+                            tableData.pallet[key].sellCount,
+                            pallet[key].total - hasOrder.sellout[key],
+                        );
+                    }
+                }
+            }
+            for (const key of palletKeys) {
+                if (tableData.pallet[key].sellCount > 0) {
+                    const dayPriceKey = node.classList.contains('holiday')
+                        ? 'holidayPrice'
+                        : 'normalPrice';
+                    const dayPrice = pallet[key][dayPriceKey];
+                    tableData.pallet[key].sellInfo +=
+                        `<div>${node.dataset.date}(${dayPrice})</div>`;
+                    tableData.pallet[key].sumPrice += dayPrice;
+                }
+            }
+
+            const holidayCountKey = node.classList.contains('holiday')
+                ? 'holidayCount'
+                : 'normalCount';
+            tableData[holidayCountKey]++;
+        });
+        // document.querySelectorAll('.selectHead,.selectConnect').forEach((node)=>{
+        //     for (const key in tableData.pallet){
+        //         const hasOrder=booked.find((item)=>item.date===node.dataset.date);
+        //         if (hasOrder){
+        //             // tableData.pallet[key].sellCount-=hasOrder.sellout[key];
+        //             tableData.pallet[key].sellCount=Math.min(
+        //                 tableData.pallet[key].sellCount,
+        //                 pallet[key].total-hasOrder.sellout[key],
+        //             );
+        //         }
+        //     }
+        // });
+
+
+
+        tablePrint();
+
+        // console.log("tableMaker");
+        // console.log(tableDate,pallet);
+
     };
 
     const tablePrint = () => {
         //把全域變數內的 tableData印在畫面
         // console.log("tablePrint");
         document.querySelectorAll("#selectPallet select").forEach((node) => {
-            const palletName = node.name;
-            const count = tableData.palletName[palletName].sellCount;
+            const palletData = tableData.pallet[node.name];
+            // const palletName = node.name;
+            // const count = tableData.palletName[palletName].sellCount;
+            const count = palletData.sellCount;
+            let optionHtml = '';
+            for (let i = 0; i <= count; i++)
+                optionHtml += `<option value="${i}">${i}</option>`;
+            node.innerHTML = optionHtml;
+            node.disabled = !count; // method 3
+
+            /**** 利用當前 node 找到爸爸的哥哥 td 初始化銷售資訊 */
+            const nodeSellInfo = node.parentElement.previousElementSibling;
+            nodeSellInfo.innerHTML = !count ? '' : palletData.sellInfo;
+
+            /**** 更新剩餘?組 */
+            // nodeSellInfo.previousElementSibling.children[1].children[0].textContent,
+            nodeSellInfo.previousElementSibling.querySelector('span').textContent =
+                count;
+
+            /**** 更新table標題 */
+            document.querySelector('#selectPallet>h3').textContent =
+                `$${tableData.totalPrice} / ${tableData.normalCount}晚平日，${tableData.holidayCount}晚假日`;
 
         });
 
