@@ -34,9 +34,13 @@
     <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/localeData.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/isSameOrBefore.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/isBetween.js"></script>
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   </head>
 
   <body data-bs-spy="scroll" data-bs-target="#lokiMenu">
+    <!-- header 選單 -->
     <nav
       class="navbar navbar-expand-lg text-bg-dark navbar-dark position-fixed top-0 w-100"
     >
@@ -154,10 +158,32 @@
     </section>
     <section id="lokiPallet" class="container pt-5">
       <div class="row row-cols-4 g-0">
-        <img class="col img-fluid" src="media/imgs/palletHeader01.jpg" />
-        <img class="col img-fluid" src="media/imgs/palletHeader02.jpg" />
-        <img class="col img-fluid" src="media/imgs/palletHeader03.jpg" />
-        <img class="col img-fluid" src="media/imgs/palletHeader04.jpg" />
+        <img
+          class="col img-fluid"
+          src="media/imgs/palletHeader01.jpg"
+          data-aos="fade-in"
+        />
+        <img
+          class="col img-fluid"
+          src="media/imgs/palletHeader02.jpg"
+          data-aos="fade-down"
+          data-aos
+          delay="300"
+        />
+        <img
+          class="col img-fluid"
+          src="media/imgs/palletHeader03.jpg"
+          data-aos="fade-up"
+          data-aos
+          delay="600"
+        />
+        <img
+          class="col img-fluid"
+          src="media/imgs/palletHeader04.jpg"
+          data-aos="fade-out"
+          data-aos
+          delay="9000"
+        />
       </div>
       <header class="h2 my-5 border-start border-5 border-secondary ps-3">
         營位介紹
@@ -166,7 +192,10 @@
         class="row row-cols-1 row-cols-md-2 flex-row-reverse g-4 gx-md-4 gy-md-0 overflow-hidden"
       >
         <div class="col">
-          <div class="card text-bg-dark overflow-hidden border-0 shadow">
+          <div
+            class="card text-bg-dark overflow-hidden border-0 shadow"
+            data-aos="zoom-in-left"
+          >
             <img src="media/imgs/pallet01.jpeg" class="card-img" />
             <div
               class="card-img-overlay text-center bg-opacity-50 bg-dark d-flex flex-column justify-content-center align-items-center"
@@ -191,7 +220,10 @@
           </div>
         </div>
         <div class="col">
-          <div class="card text-bg-dark overflow-hidden border-0 shadow">
+          <div
+            class="card text-bg-dark overflow-hidden border-0 shadow"
+            data-aos="zoom-out-up"
+          >
             <img src="media/imgs/pallet02.jpg" class="card-img" />
             <div
               class="card-img-overlay text-center bg-opacity-50 bg-dark d-flex flex-column justify-content-center align-items-center"
@@ -216,7 +248,10 @@
           </div>
         </div>
         <div class="col">
-          <div class="card text-bg-dark overflow-hidden border-0 shadow">
+          <div
+            class="card text-bg-dark overflow-hidden border-0 shadow"
+            data-aos="slide-left"
+          >
             <img src="media/imgs/pallet03.jpg" class="card-img" />
             <div
               class="card-img-overlay text-center bg-opacity-50 bg-dark d-flex flex-column justify-content-center"
@@ -242,7 +277,10 @@
           </div>
         </div>
         <div class="col">
-          <div class="card text-bg-dark overflow-hidden border-0 shadow">
+          <div
+            class="card text-bg-dark overflow-hidden border-0 shadow"
+            data-aos="slide-right"
+          >
             <img src="media/imgs/pallet04.jpg" class="card-img" />
             <div
               class="card-img-overlay text-center bg-opacity-50 bg-dark d-flex flex-column justify-content-center"
@@ -1058,16 +1096,27 @@
         </div>
       </form>
     </section>
-
+    <!--燈箱區-->
     <section id="lokiLightBox">
       <div class="mainZone">
         <img src="media/imgs/park01.jpg" class="img-fluid" />
         <p>Lorem ipsum dolor sit amet.</p>
       </div>
+
       <!--小圖片區-->
       <div class="control"></div>
       <div class="backdrop"></div>
     </section>
     <script src="plugins/lokiLightBox.js"></script>
+    <!--cookie-->
+    <div id="lokiCookie">
+      <h4>Cookie 之使用</h4>
+      <p>
+        為提供您更完善之個人化與即時服務，本網站運用 Cookies
+        技術，記錄、存取及蒐集您的瀏覽使用資訊，若您欲停用 Cookies
+        技術支援者，請自行操作瀏覽器設定加以排除，但有可能無法使用本網站之部分服務。
+      </p>
+      <button class="btn btn-outline-light float-end">我了解</button>
+    </div>
   </body>
 </html>
