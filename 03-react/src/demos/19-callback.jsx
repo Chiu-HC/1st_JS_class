@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-function Choice({ title, onPick }) {
+function Choice({ title, onDo }) {
   return (
     <button
       type="button"
       className="rounded bg-stone-100 px-3 py-1"
-      onClick={() => onPick(title)}
+      onClick={() => onDo(title)}
     >
       {title}
     </button>
@@ -13,14 +13,31 @@ function Choice({ title, onPick }) {
 }
 
 export default function CallbackDemo() {
+  // const [loki, setLoki] = useState('尚未選');
   const [picked, setPicked] = useState('尚未選');
 
   return (
     <section>
-      <p>選到 {picked}</p>
+      <p>
+        選到 <span className="font-bold text-red-400">{picked}</span>
+      </p>
+      {/* <button
+        className="rounded bg-stone-700 text-white px-3 py-1"
+        onClick={() => {
+          setLoki('已選');
+        }}
+      >
+        執行
+      </button> */}
       <div className="mt-3 flex gap-2">
-        <Choice title="台北城市漫遊" onPick={setPicked} />
-        <Choice title="花蓮山海三日" onPick={setPicked} />
+        <button
+          className="rounded bg-stone-100 px-3 py-1"
+          onClick={() => setPicked('OK選')}
+        >
+          重置
+        </button>
+        <Choice title="台北城市漫遊" onDo={setPicked} />
+        <Choice title="花蓮山海三日" onDo={setPicked} />
       </div>
     </section>
   );

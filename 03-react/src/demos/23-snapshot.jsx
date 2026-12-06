@@ -1,11 +1,12 @@
 import { useState } from 'react';
 
 export default function SnapshotDemo() {
+  console.log('SnapshotDemo render');
   const [count, setCount] = useState(0);
 
   const onAdd = () => {
-    setCount(count + 1);
-    setCount(count + 1);
+    setCount(count + 1); // 幫我設定1 等下一次 render才會更新(如標題文字跟數值無關)
+    setCount(count + 1); // 幫我設定1 等下一次 render才會更新
     console.log(count);
   };
 

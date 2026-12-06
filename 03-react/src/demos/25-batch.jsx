@@ -1,6 +1,8 @@
 import { useState } from 'react';
 
 export default function BatchDemo() {
+  console.log('BatchDemo render');
+  // useState 儘量是固定常數、字元不要做判斷式，避免干預 React的規則
   const [name, setName] = useState('台北城市漫遊');
   const [count, setCount] = useState(1);
 

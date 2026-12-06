@@ -4,7 +4,8 @@ export default function ZeroDemo() {
   return (
     <section>
       <h1 className="text-2xl font-bold">台北城市漫遊</h1>
-      {count && <p>人數 {count}</p>}
+      {/* {count !== 0 && <p>人數 {count}</p>} */}
+      {count}
     </section>
   );
 }

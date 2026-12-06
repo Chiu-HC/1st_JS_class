@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 export default function RulesDemo() {
+  // 讓 redner的值在此處，Hook 要放在retrun之前
   const [name, setName] = useState('台北城市漫遊');
   const [stock, setStock] = useState(2);
 

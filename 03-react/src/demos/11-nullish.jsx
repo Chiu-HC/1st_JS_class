@@ -1,3 +1,6 @@
+// ?? 特性也是 || 特性，但只考慮 null,undefined
+// 視為空值再看後面回傳
+
 export default function NullishDemo() {
   const price = 0;
 
