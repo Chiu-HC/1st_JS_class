@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 export default function FieldsDemo() {
   const [form, setForm] = useState({ name: '', price: '' });
+  // 直接用 form 綁 2個值，再用 event.target解構抓子資料
 
   const handleChange = (event) => {
     const { name, value } = event.target;

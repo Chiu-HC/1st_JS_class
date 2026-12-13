@@ -29,7 +29,7 @@ export default function KeyDemo() {
     <section>
       <button
         type="button"
-        className="rounded bg-teal-800 px-3 py-1 text-white"
+        className="rounded bg-teal-600 px-3 py-1 text-white"
         onClick={onRemove}
       >
         刪掉台北城市漫遊

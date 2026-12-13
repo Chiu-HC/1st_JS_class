@@ -10,13 +10,13 @@ export default function LoopDemo() {
       document.title = previous;
     };
   }, [place]);
-
+  // 針對 BOM 標題做修改
   return (
     <section>
       <p>分頁標題 {place}</p>
       <button
         type="button"
-        className="rounded bg-teal-800 px-3 py-1 text-white"
+        className="rounded bg-teal-600 px-3 py-1 text-white"
         onClick={() => setPlace('花蓮山海三日')}
       >
         改成花蓮山海三日

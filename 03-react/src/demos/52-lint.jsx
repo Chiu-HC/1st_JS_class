@@ -5,7 +5,7 @@ export default function LintDemo() {
 
   useEffect(() => {
     console.log('次數', count);
-  }, []);
+  }, [count]); // 原先[]沒有放count所以永遠都是0，要加conunt
 
   return (
     <section>

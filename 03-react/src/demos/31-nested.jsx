@@ -9,6 +9,7 @@ export default function NestedDemo() {
   const onMove = () => {
     setProfile((current) => ({
       ...current,
+      // address: { city: '台南', street: '中華路' }, // 子物件要再取值替換
       address: { ...current.address, city: '台南' },
     }));
   };

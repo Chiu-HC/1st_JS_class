@@ -3,8 +3,13 @@ import { useState } from 'react';
 export default function AddDemo() {
   const [notes, setNotes] = useState(['台北城市漫遊', '花蓮山海三日']);
 
+  /*
+   * 因為 Notes是陣列，必需整個內容替換掉，才會被 React指定更新的畫面再次渲染，
+   * 新增狀態下，為保留原陣列值，故要展開運算子'curNotes'取得原始值再加上新值。
+   */
+
   const onAdd = () => {
-    setNotes((items) => [...items, '備忘' + (items.length + 1)]);
+    setNotes((curNotes) => [...curNotes, '備忘A' + (curNotes.length + 1)]);
   };
 
   return (

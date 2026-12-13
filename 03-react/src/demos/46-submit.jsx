@@ -13,7 +13,7 @@ export default function SubmitDemo() {
     event.preventDefault();
     setMessage(form.name + ' ' + form.price);
   };
-
+  // 提交是透過 onSubmit來觸發
   return (
     <form onSubmit={handleSubmit} className="grid max-w-sm gap-3">
       <input
@@ -32,7 +32,7 @@ export default function SubmitDemo() {
       />
       <button
         type="submit"
-        className="rounded bg-teal-800 px-3 py-1 text-white"
+        className="rounded bg-teal-600 px-3 py-1 text-white"
       >
         送出
       </button>

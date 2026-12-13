@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 export default function InputDemo() {
   const [name, setName] = useState('');
-
+  // event.target.value 主要互動來源
   return (
     <section>
       <label className="grid max-w-sm gap-1">

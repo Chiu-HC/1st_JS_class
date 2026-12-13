@@ -24,12 +24,21 @@ export default function LoadDemo() {
   if (items.length === 0) return <p>沒有資料</p>;
 
   return (
-    <ul className="grid gap-2">
-      {items.map((item) => (
-        <li key={item.id}>
-          {item.title} {item.price}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="grid gap-2">
+        {items.map((item) => (
+          <li key={item.id}>
+            {item.title} {item.price}
+          </li>
+        ))}
+      </ul>
+      <img src="/xyz/jason_huang.jpg" alt="梗圖" width={150} className="mt-4" />
+      {/* <button
+        className="mt-4 rounded bg-teal-600 px-4 py-2 text-white hover:bg-teal-800"
+        onClick={() => setStatus('loding')}
+      >
+        刷新
+      </button> */}
+    </>
   );
 }

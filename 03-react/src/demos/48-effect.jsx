@@ -3,10 +3,22 @@ import { useEffect, useState } from 'react';
 export default function EffectMount() {
   const [count, setCount] = useState(0);
 
+  console.log('run component');
+
+  // useEffect(setup, deps)
+  /* deps 如果是空陣列，代表JSX渲染完成後跑一次，下次元件reRender不會再執行。
+   * 離開元件時才會觸發清除動作，重新計次。
+   * setup 的 fn 本身有提 callback，會是在本元件銷毀時動作
+   */
   useEffect(() => {
     console.log('效果執行');
+    const replyA = setInterval(() => {
+      console.log('A~~~');
+    }, 1000);
     return () => {
-      console.log('清除');
+      // clearTimeout();
+      console.log('銷毀時機，可以做一些 clearInterval動作');
+      clearInterval(replyA);
     };
   }, []);
 

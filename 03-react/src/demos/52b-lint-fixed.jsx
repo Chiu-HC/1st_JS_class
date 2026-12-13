@@ -5,7 +5,7 @@ export default function LintFixedDemo() {
 
   useEffect(() => {
     console.log('次數', count);
-  }, [count]);
+  }, [count]); // # 52 範例的[] 少了count，這邊補上
 
   return (
     <section>

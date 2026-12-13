@@ -3,6 +3,7 @@ const tours = [
   { id: 'hualien', title: '花蓮山海三日', price: 15900 },
   { id: 'kyoto', title: '京都紅葉散步', price: 42800 },
 ];
+// 一個陣列以 id來當作 key做 mpp批次處理取值
 
 export default function MapDemo() {
   return (
